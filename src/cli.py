@@ -4,6 +4,7 @@ from argparse import ArgumentParser
 from datetime import datetime
 from pathlib import Path
 
+from .historian import entry_count, last_entry
 from .idea_generator import IdeaGenerator
 
 LOG_PATH = Path("notes/idea_log.md")
@@ -20,9 +21,17 @@ def record_variant(text: str) -> None:
 
 def main() -> None:
     parser = ArgumentParser("Midnight Signal Forge")
-    parser.add_argument("command", choices=["forge", "preview"], nargs="?", default="forge")
+    parser.add_argument("command", choices=["forge", "preview", "last", "stats"], nargs="?", default="forge")
     parser.add_argument("--dry-run", action="store_true", help="Show the draft without logging it.")
     args = parser.parse_args()
+
+    if args.command == "last":
+        print(last_entry())
+        return
+
+    if args.command == "stats":
+        print(f"{entry_count()} drafts logged so far.")
+        return
 
     generator = IdeaGenerator()
     variant = generator.spin()
