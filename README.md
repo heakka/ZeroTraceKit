@@ -13,3 +13,19 @@ Midnight Signal Forge is a solo-crafted CLI utility that helps me capture sparks
 - Scripts that help prepare follow-up TODOs or share drafts via a pseudo-email template.
 
 I’ll keep adding functionality to this repo one step at a time, committing like real-life hobby work: measured, deliberate, and sometimes late in the night. This README will grow with the project, too.
+
+## CLI workflow
+
+- `forge`: default command to generate an idea and append it to `notes/idea_log.md`.
+- `preview`: format an idea without logging it.
+- `last`: replay the last drafted entry when I need a reminder of the tone.
+- `stats`: report how many drafts are stored.
+
+## Supporting scripts
+
+- `scripts/idea_mailer.py`: turns the latest entry into a follow-up-style note so I can read it as if I emailed myself.
+- `scripts/todo_builder.py`: converts a drafted idea into a short task list that keeps me honest about next steps.
+
+## Testing
+
+- `tests/test_idea_generator.py` is a quick smoke test to ensure the generator keeps emitting structured variants as the data evolves.
